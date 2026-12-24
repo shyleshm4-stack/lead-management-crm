@@ -47,8 +47,9 @@ are in [`architecture/`](architecture/README.md).
 | [Integrations](docs/integrations.md) | Patterns used for telephony, messaging, ad forms, Sheets, email and push |
 | [Release engineering & testing](docs/release-engineering.md) | Gates, release candidates, owner approval, immutable releases, rollback |
 | [How this was built](docs/ai-assisted-engineering.md) | AI-assisted method, with commit-level evidence of who did what |
+| [Partner and sales tools](docs/partner-and-sales-tools.md) | Partner empanelment and lead registration, BDM portal, cost sheet, control plane |
 | [Decisions, limitations & roadmap](docs/decisions.md) | Trade-offs made, what is weak, what is next |
-| [My role](docs/role.md) | **Draft — awaiting confirmation** |
+| [My role](docs/role.md) | What Shylesh did — confirmed by the business owner |
 
 ## Run the demo
 
