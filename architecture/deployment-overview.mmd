@@ -1,0 +1,15 @@
+%% Release and deployment (implemented). Conceptual: no hostnames, paths, users or keys.
+flowchart LR
+  classDef dev fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+  classDef gate fill:#0F766E,stroke:#0F766E,color:#ffffff
+  classDef prod fill:#F5F1E6,stroke:#B08D2B,color:#0B1F3A
+
+  W["Work branch<br/>AI-assisted implementation"]:::dev --> L["Local gate<br/>all required suites<br/>(API + browser)"]:::gate
+  L --> RC["Release-candidate branch"]:::dev --> CI["CI gate<br/>same suites on a clean runner"]:::gate
+  CI --> AP["Owner approval<br/>(passkey on phone)"]:::gate
+  AP --> H["Release helper on the server<br/>builds a NEW release directory,<br/>installs from lock file, runs checks"]:::prod
+  H --> SW["Switch 'current' release<br/>+ health check"]:::prod
+  SW --> PM["Process manager<br/>(Node API)"]:::prod
+  RP["Reverse proxy<br/>TLS, static app"]:::prod --> PM
+  PM --> DB[("PostgreSQL<br/>+ scheduled backups")]:::prod
+  SW -. failed health check .-> RB["Roll back to the<br/>previous release"]:::prod

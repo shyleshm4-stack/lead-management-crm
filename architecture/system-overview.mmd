@@ -1,0 +1,42 @@
+%% Lead Management CRM - system overview (implemented). High level only: no hostnames, paths or provider configuration.
+flowchart LR
+  classDef ui fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+  classDef svc fill:#0F766E,stroke:#0F766E,color:#ffffff
+  classDef data fill:#F5F1E6,stroke:#B08D2B,color:#0B1F3A
+  classDef ext fill:#ffffff,stroke:#64748B,color:#0B1F3A,stroke-dasharray: 4 3
+
+  subgraph Clients
+    direction TB
+    SPA["Staff web app<br/>React 19 + TypeScript"]:::ui
+    Portals["Partner / BDM / kiosk pages"]:::ui
+    Owner["Owner admin portal<br/>(passkey sign-in)"]:::ui
+  end
+
+  subgraph Server["Application server (Node.js)"]
+    direction TB
+    API["HTTP API · Express 5"]:::svc
+    Policy["Access policy engine<br/>roles + per-person overrides"]:::svc
+    Disp["Serialised dispatcher + business rules<br/>(migrated Apps Script code)"]:::svc
+    Jobs["Background jobs<br/>assignment · reminders · imports · accountability"]:::svc
+    API --> Policy
+    API --> Disp
+  end
+
+  DB[("PostgreSQL")]:::data
+
+  subgraph External["External services"]
+    direction TB
+    In["Inbound<br/>ad lead forms · website forms ·<br/>telephony call events"]:::ext
+    Out["Outbound and two-way<br/>click-to-call · WhatsApp · email ·<br/>web push · Google Sheets (read-only poll)"]:::ext
+  end
+
+  Clients -->|HTTPS + JWT| API
+  Disp --> DB
+  Policy --> DB
+  Jobs --> DB
+  In -->|webhooks| API
+  API <--> Out
+  Jobs --> Out
+  style Clients fill:#F8FAFC,stroke:#CBD5E1
+  style Server fill:#F0FDFA,stroke:#99F6E4
+  style External fill:#F8FAFC,stroke:#CBD5E1

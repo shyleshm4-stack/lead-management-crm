@@ -1,0 +1,20 @@
+%% Role-based access (implemented). Every request is decided on the server; the browser only receives what the person may see.
+flowchart LR
+  classDef ui fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+  classDef svc fill:#0F766E,stroke:#0F766E,color:#ffffff
+  classDef data fill:#F5F1E6,stroke:#B08D2B,color:#0B1F3A
+
+  U["Signed-in user<br/>(JWT session)"]:::ui --> P
+  subgraph P["Permission decision (server)"]
+    direction TB
+    R1["Role baseline<br/>Super Admin · Sales Head · CRM ·<br/>Sales Executive · Marketing · BDM"]:::svc
+    R2["Per-person overrides<br/>allow / deny, with a reason;<br/>deny wins"]:::svc
+    R3["Project scope<br/>own leads · project · all"]:::svc
+    R4["Accountability state<br/>restricted mode narrows access"]:::svc
+    R1 --> R2 --> R3 --> R4
+  end
+  P --> Q["Query only permitted rows"]:::svc
+  Q --> M["Shape fields<br/>e.g. phone numbers masked<br/>unless permitted"]:::svc
+  M --> RESP["Response"]:::ui
+  P --> AUD[("Audit log")]:::data
+  OWN["Owner admin portal<br/>versioned policy, change ledger"]:::ui --> R2

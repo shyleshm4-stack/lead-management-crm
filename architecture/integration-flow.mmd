@@ -1,0 +1,18 @@
+%% External integrations (implemented unless marked). Patterns only: no endpoints, keys, numbers or sheet identifiers.
+flowchart LR
+  classDef ext fill:#ffffff,stroke:#64748B,color:#0B1F3A
+  classDef svc fill:#0F766E,stroke:#0F766E,color:#ffffff
+  classDef data fill:#F5F1E6,stroke:#B08D2B,color:#0B1F3A
+  classDef retired fill:#E5E7EB,stroke:#9CA3AF,color:#4B5563,stroke-dasharray: 4 3
+
+  Ads["Ad lead forms"]:::ext -->|webhook + fetch,<br/>circuit breaker, reconcile| IN
+  Web["Website forms"]:::ext -->|per-sender keys| IN
+  Sh["Google Sheets"]:::ext -->|read-only polling,<br/>start-from-now baseline| IN
+  Tel["Cloud telephony"]:::ext -->|call events,<br/>missed-call leads| IN
+  IN["Intake + identity<br/>(idempotent)"]:::svc --> DB[("PostgreSQL")]:::data
+  DB --> RT["Call routing<br/>to the recorded owner"]:::svc --> Tel
+  WA["WhatsApp provider<br/>(swappable adapter)"]:::ext <--> WAs["Messaging service<br/>no automatic customer messages"]:::svc
+  WAs --> DB
+  DB --> N["Notifications"]:::svc --> M["Email (SMTP)"]:::ext
+  N --> P["Web push"]:::ext
+  CRM["Third-party CRM sync"]:::retired -. retired .- DB

@@ -1,0 +1,12 @@
+%% AI-assisted operations - PLANNED / CONCEPTUAL. Not implemented in the CMS today: the production system uses
+%% deterministic, rule-based logic only (an earlier experimental AI assistant was removed).
+flowchart LR
+  classDef planned fill:#ffffff,stroke:#B08D2B,color:#0B1F3A,stroke-dasharray: 5 4
+  classDef human fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+
+  D["Data ingestion"]:::planned --> V["Validation"]:::planned --> R["Deterministic processing<br/>(rules first)"]:::planned
+  R --> AI["AI assistance<br/>suggest / summarise / flag"]:::planned
+  AI --> H["Human approval"]:::human
+  H --> X["Action"]:::planned
+  H --> AUD["Audit trail"]:::planned
+  AI --> AUD

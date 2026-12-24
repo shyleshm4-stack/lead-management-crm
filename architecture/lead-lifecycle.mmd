@@ -1,0 +1,28 @@
+%% Lead lifecycle (implemented). Deadlines are configurable; no business thresholds are shown here.
+flowchart TD
+  classDef step fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+  classDef check fill:#0F766E,stroke:#0F766E,color:#ffffff
+  classDef end1 fill:#F5F1E6,stroke:#B08D2B,color:#0B1F3A
+
+  S["Lead source<br/>web form · ad form · missed call · walk-in · partner"]:::step
+  I["Ingestion<br/>one intake path for every channel"]:::step
+  V{"Validation +<br/>identity check"}:::check
+  R["Repeat recorded<br/>(no second enquiry)"]:::end1
+  A["Assignment<br/>Round Robin: present, in hours, not restricted"]:::step
+  C["First contact<br/>call or remark"]:::step
+  F["Follow-ups<br/>dated, reminded, monitored"]:::step
+  SV["Site visit<br/>check-in + visit report"]:::step
+  VR["Verification<br/>CRM / Sales Head review"]:::check
+  O["Outcome<br/>booked · lost · nurture"]:::end1
+  RP["Reporting<br/>dashboards · exports · team performance"]:::end1
+  AC["Accountability<br/>missed deadline → task + restriction;<br/>untouched lead → reassigned"]:::check
+
+  S --> I --> V
+  V -->|duplicate| R
+  V -->|new / linked| A --> C --> F --> SV --> O
+  C -. deadline missed .-> AC
+  AC -. reassign .-> A
+  F --> VR
+  SV --> VR
+  O --> RP
+  VR --> RP
