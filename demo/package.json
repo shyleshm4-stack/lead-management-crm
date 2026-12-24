@@ -1,0 +1,21 @@
+{
+  "name": "lead-management-crm-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone demonstration of selected CRM workflow patterns (synthetic data only).",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "scenario": "tsx src/scenario.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
