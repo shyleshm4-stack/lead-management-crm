@@ -1,0 +1,19 @@
+{
+  "_note": "SYNTHETIC DATA ONLY. Every name, number and address below is invented for this demonstration. Phone numbers use an all-zero prefix that is not a valid mobile range.",
+  "projects": ["Project Alpha", "Project Beta"],
+  "users": [
+    { "id": "U-ADMIN", "name": "Admin (synthetic)", "role": "super_admin", "projects": ["Project Alpha", "Project Beta"] },
+    { "id": "U-HEAD", "name": "Sales Head (synthetic)", "role": "sales_head", "projects": ["Project Alpha"] },
+    { "id": "U-EXA", "name": "Executive A (synthetic)", "role": "sales_executive", "projects": ["Project Alpha"] },
+    { "id": "U-EXB", "name": "Executive B (synthetic)", "role": "sales_executive", "projects": ["Project Alpha"] },
+    { "id": "U-EXC", "name": "Executive C (synthetic)", "role": "sales_executive", "projects": ["Project Alpha"] },
+    { "id": "U-MKT", "name": "Marketing (synthetic)", "role": "marketing", "projects": ["Project Alpha"] }
+  ],
+  "enquiries": [
+    { "name": "Synthetic Buyer 01", "phone": "+91 00000 10001", "email": "buyer01@example.com", "project": "Project Alpha", "source": "website" },
+    { "name": "Synthetic Buyer 02", "phone": "000-001-0002", "project": "Project Alpha", "source": "ad_form" },
+    { "name": "Synthetic Buyer 01", "phone": "0000010001", "project": "Project Alpha", "source": "missed_call" },
+    { "name": "Synthetic Buyer 01", "phone": "+91-00000-10001", "project": "Project Beta", "source": "partner" },
+    { "name": "X", "phone": "123", "email": "not-an-email", "project": "Project Gamma", "source": "website" }
+  ]
+}
