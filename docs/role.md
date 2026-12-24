@@ -1,21 +1,31 @@
 # My role
 
-> **DRAFT — NOT CONFIRMED.** This page must be completed by Shylesh and confirmed by the business owner before
-> publication. Until then it lists only what the repository itself shows.
+*Shylesh. Confirmed by the business owner, 24 December 2026.*
+
+I worked on this CRM from its earlier Google Apps Script version through the migration to Node.js, PostgreSQL and
+React described in this portfolio. Most of the code was written by Claude (Anthropic); my work was everything around
+it that turned generated code into a system a sales team relies on every day.
+
+## What I did
+
+| Area | What that involved |
+|---|---|
+| **Repository and server** | Moved the codebase from the server into GitHub and set up the repository, hosting and deployment the releases run on |
+| **Directing the AI work** | Ran Claude sessions: gave it the briefs, reviewed what it built, and merged the branches |
+| **Testing and release checks** | Tested features before release and checked the live system after each release |
+| **Supporting the sales team** | Day-to-day help for users, training, and following up problems they reported |
 
 ## What the repository shows
 
-- Shylesh's GitHub account owns the private repository.
-- The 3 hand-written commits from that account set up the repository (initial upload, 27 Nov 2026).
-- 90 merge commits from that account merged release-candidate and feature branches.
-- 109 commits from that account were co-authored with Claude, i.e. made in AI-assisted sessions run under that
-  account.
+From the private repository's history (27 Nov – 18 Dec 2026, the period it has been in git):
 
-## To be filled in by Shylesh (then confirmed)
+- My account owns the repository; the initial commits that set it up are mine.
+- 90 merge commits from my account brought release-candidate and feature branches together.
+- 109 commits from my account were co-authored with Claude in AI-assisted sessions.
 
-- [ ] Responsibilities (e.g. which areas you specified, reviewed, tested or operated)
-- [ ] Specific features or migrations you led
-- [ ] What you did by hand vs. directed through AI sessions
-- [ ] Dates you worked on the project
+Earlier work on the Apps Script version was not kept in git, so it is not counted.
 
-*Do not add metrics, years of experience or achievements that the owner has not confirmed.*
+## What I am not claiming
+
+I did not hand-write most of the code. I make no claims about performance, user numbers or business results. See
+[How this was built](ai-assisted-engineering.md) for the full authorship breakdown.

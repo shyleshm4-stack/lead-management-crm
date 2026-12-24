@@ -30,8 +30,7 @@ not counted here.
 ## What the human work is
 
 Deciding what to build and in what order; writing and clarifying the briefs; reviewing changes; running and merging
-release candidates; owning the repository and environment; and enforcing the gates. **The specific split of that
-work between people is described in [My role](role.md), which is a draft pending confirmation.**
+release candidates; owning the repository and environment; and enforcing the gates. Shylesh's part of that work is described in [My role](role.md).
 
 ## What this portfolio does not claim
 
