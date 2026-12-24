@@ -1,0 +1,8 @@
+title = "portfolio gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "synthetic demo data"
+paths = ['''demo/package-lock\.json''']
